@@ -6,7 +6,7 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 1. Save all these rules in CLAUDE.md so every future session follows them.
 2. Install FFmpeg if it is missing.
-3. Make one small test call each to ElevenLabs and Gemini. The keys are network secrets that are added to requests automatically, so call the APIs over plain HTTPS. Don't look for the keys or ask for them. If a call fails, tell the user exactly what to fix and stop.
+3. Make one small test call each to Gemini speech and Gemini images. The key is a network secret that is added to requests automatically, so call the APIs over plain HTTPS. Don't look for the key or ask for it. If a call fails, tell the user exactly what to fix and stop.
 4. Build ONE reusable script that takes a small storyboard file and makes the finished reel. Never write new video code for each reel.
 5. Then ask the user for the first pages.
 
@@ -20,10 +20,10 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 ## Voice
 
-- Use ElevenLabs with one warm, natural female storyteller voice that suits the language of the book. Claude chooses it, saves its voice ID in the bible, and uses it for every reel.
+- The user has no paid ElevenLabs plan, so don't use ElevenLabs. Use Gemini text-to-speech with one fixed Indian female voice: warm, natural, a storyteller, suited to the language of the book. Claude chooses it, saves its voice ID in the bible, and uses it for every reel.
 - Read the page word for word. Do not summarise, translate, rewrite, skip or add anything. Leave out only page numbers and headers.
 - Calm, emotional storytelling pace, with natural pauses.
-- Use the text-to-speech endpoint with timestamps, so captions and scene changes match the voice.
+- Get word timestamps for the finished audio from a Gemini transcription model, so captions and scene changes match the voice. Use the timestamps only for timing. Caption wording always comes from the book.
 - Before generating, check that the text was read correctly from the PDF, especially Hindi letters and matras. If the extracted text is broken, read the page as an image. If a word is unclear, ask the user and don't guess.
 
 ## Reel length
