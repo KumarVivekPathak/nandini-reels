@@ -1,0 +1,129 @@
+{
+  "output": "reels/part-1_reel-2.mp4",
+  "recording": "recordings/part-1.mp4",
+  "clips": [
+    [
+      147.85,
+      211.3
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "विवान की स्कूल टाइम की सबसे अच्छी दोस्त थी आयुषी अग्रवाल।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "दसवीं के बाद से दोनों कभी नहीं मिले थे, बस कभी-कभार फोन पर हल्की-फुलकी बात हो जाती थी।",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "आयुषी, राजा बलवंत सिंह कॉलेज से ही बायोटेक्नोलॉजी की पढ़ाई कर रही थी।",
+      "image": "assets/photos/classroom.jpg",
+      "move": "left",
+      "focus": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "text": "जब विवान को एहसास हुआ कि वह उसी कॉलेज के पास बिचपुरी में खड़ा है,",
+      "image": "assets/photos/mango-field.jpg",
+      "move": "in",
+      "focus": [
+        0.53,
+        0.5
+      ]
+    },
+    {
+      "text": "तो उसके मन में एक ही ख्याल आया, क्यों न छह साल बाद अपनी सबसे प्यारी दोस्त से मिला जाए?\n",
+      "image": "assets/characters/vivan.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "यही सोचकर उसने आयुषी को फोन लगाया और बताया कि वह उसके कॉलेज के बिल्कुल पास में खड़ा है।",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "out",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "text": "विवान तो खुश था ही, पर यह सुनते ही आयुषी भी अंदर से खिल उठी।",
+      "image": "assets/photos/window.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "उसे यक़ीन ही नहीं हुआ कि उसके बचपन का सबसे क़रीबी दोस्त, जो छह साल से सामने नहीं मिला,",
+      "image": "assets/photos/banyan-tree.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "आज अचानक इतने पास खड़ा है। वह भी मन ही मन बेहद उत्साहित हो गई।\n",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "लेकिन आयुषी के सेमेस्टर एग्ज़ाम चल रहे थे, और अगले दिन उसका आख़िरी पेपर था।",
+      "image": "assets/photos/desk-lamp.jpg",
+      "move": "in",
+      "focus": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "text": "इसलिए उसने धीरे से कहा, “अब वैसे भी रात हो रही है…",
+      "image": "assets/photos/window.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "कल मेरा आख़िरी एग्ज़ाम है। कल बारह बजे पेपर ख़त्म होते ही मिलते हैं।”",
+      "image": "assets/photos/classroom.jpg",
+      "move": "in",
+      "focus": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "text": "विवान ने भी खुशी-खुशी हामी भर दी।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    }
+  ]
+}

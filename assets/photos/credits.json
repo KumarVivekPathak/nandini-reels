@@ -1,9 +1,39 @@
 {
+  "banyan-tree.jpg": {
+    "author": "McKay Savage from London, UK",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:India_-_Kolkata_-_11_-_Great_Banyan_Tree_(2798684535).jpg",
+    "title": "File:India - Kolkata - 11 - Great Banyan Tree (2798684535).jpg"
+  },
+  "classroom.jpg": {
+    "author": "Paul The Writer",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Sideview_of_an_Empty_Classroom.jpg",
+    "title": "File:A Sideview of an Empty Classroom.jpg"
+  },
+  "delhi-street.jpg": {
+    "author": "Igor Ovsyannykov igorovsyannykov",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crowded_New_Delhi_street_(Unsplash).jpg",
+    "title": "File:Crowded New Delhi street (Unsplash).jpg"
+  },
+  "desk-lamp.jpg": {
+    "author": "Yuyudevil",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bookstand_with_desk_lamp.jpg",
+    "title": "File:Bookstand with desk lamp.jpg"
+  },
   "drdo-bhawan-2.jpg": {
     "author": "आशीष भटनागर at English Wikipedia",
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:DRDO_Bhawan2.jpg",
     "title": "File:DRDO Bhawan2.jpg"
+  },
+  "forest-road.jpg": {
+    "author": "Jaseem Hamza",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Athirapally_Forest_Road_-_panoramio.jpg",
+    "title": "File:Athirapally Forest Road - panoramio.jpg"
   },
   "india-gate.jpg": {
     "author": "Vyacheslav Argenberg",
@@ -17,10 +47,52 @@
     "source": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg",
     "title": "File:Laptop on a desk (Unsplash).jpg"
   },
+  "mango-field.jpg": {
+    "author": "Kailash Mohankar",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Mango_Tree_and_Paddy_Field_on_the_way_to_Masla_Village_-_panoramio.jpg",
+    "title": "File:A Mango Tree and Paddy Field on the way to Masla Village - panoramio.jpg"
+  },
+  "masala-chai.jpg": {
+    "author": "Miansari66",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG",
+    "title": "File:Masala Chai.JPG"
+  },
   "messaging-phone.jpg": {
     "author": "StockyPics",
     "licence": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Messaging_on_smartphone_(22389367255).jpg",
     "title": "File:Messaging on smartphone (22389367255).jpg"
+  },
+  "misty-mountain.jpg": {
+    "author": "jesse orrico jessedo81",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Misty_morning_mountain_(Unsplash).jpg",
+    "title": "File:Misty morning mountain (Unsplash).jpg"
+  },
+  "old-classroom.jpg": {
+    "author": "Dejan Krsmanovic",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Classroom_Interior_(47024892221).jpg",
+    "title": "File:Old Classroom Interior (47024892221).jpg"
+  },
+  "station-trains.jpg": {
+    "author": "taylorandayumi",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trains_at_Haridwar_Railway_Station.jpg",
+    "title": "File:Trains at Haridwar Railway Station.jpg"
+  },
+  "two-at-sunset.jpg": {
+    "author": "Gerrit Vermeulen gerritvermeulen",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Couple_sitting_watching_sunset_(Unsplash).jpg",
+    "title": "File:Couple sitting watching sunset (Unsplash).jpg"
+  },
+  "window.jpg": {
+    "author": "Craig  Whitehead sixstreetunder",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Window_(Unsplash).jpg",
+    "title": "File:Window (Unsplash).jpg"
   }
 }

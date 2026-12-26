@@ -1,0 +1,124 @@
+{
+  "output": "reels/part-1_reel-1.mp4",
+  "recording": "recordings/part-1.mp4",
+  "clips": [
+    [
+      0.4,
+      25.62
+    ],
+    [
+      58.2,
+      88.9
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "जब गर्मियों की छुट्टियाँ आती हैं, तो कोई मामा के घर चला जाता है, कोई मौसी के यहाँ,",
+      "image": "assets/photos/station-trains.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "text": "और कुछ परिवार पहाड़ों की वादियों की ओर निकल पड़ते हैं।",
+      "image": "assets/photos/misty-mountain.jpg",
+      "move": "right",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "हर कोई अपनी-अपनी तरह से छुट्टियों का आनंद लेता है।",
+      "image": "assets/photos/delhi-street.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "text": "लेकिन इस चहल-पहल से दूर, कुछ ज़िंदगियाँ ऐसी भी होती हैं जिनके लिए छुट्टियों का मतलब",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "किसी सैर-सपाटे या घूमने-फिरने से नहीं होता, बल्कि घर लौट आने से होता है,",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "उस जगह, जहाँ इंसान सच में अपना होना महसूस करता है।\n",
+      "image": "assets/photos/mango-field.jpg",
+      "move": "in",
+      "focus": [
+        0.53,
+        0.5
+      ]
+    },
+    {
+      "text": "इसलिए गर्मी आते ही उनका मन बार-बार यही कहता है कि दुनिया की कोई वादियाँ, कोई सफ़र,",
+      "image": "assets/photos/misty-mountain.jpg",
+      "move": "left",
+      "focus": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "text": "कोई होटल या कोई बड़ा शहर भी घर की बराबरी नहीं कर सकता।",
+      "image": "assets/photos/delhi-street.jpg",
+      "move": "left",
+      "focus": [
+        0.3,
+        0.4
+      ]
+    },
+    {
+      "text": "छुट्टियों की असली खुशबू वहीं होती है, जहाँ सुबह की चाय अपनी रसोई की महक लेकर आती है,",
+      "image": "assets/photos/masala-chai.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.4
+      ]
+    },
+    {
+      "text": "जहाँ दीवारें भी अपनेपन से मुस्कुराती हैं, और जहाँ हर दरवाज़ा किसी अपने की आवाज़ पर खुलता है।",
+      "image": "assets/photos/window.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "चाहे इंसान कितनी भी दूर क्यों न चला जाए, छुट्टियाँ शुरू होते ही",
+      "image": "assets/photos/station-trains.jpg",
+      "move": "out",
+      "focus": [
+        0.35,
+        0.5
+      ]
+    },
+    {
+      "text": "उसकी रूह बस एक ही जगह लौटना चाहती है, घर।",
+      "image": "assets/photos/mango-field.jpg",
+      "move": "out",
+      "focus": [
+        0.53,
+        0.5
+      ]
+    }
+  ]
+}

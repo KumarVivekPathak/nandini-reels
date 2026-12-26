@@ -7,7 +7,17 @@
     "say": {
       "IIT": "आई आई टी",
       "DRDO": "डी आर डी ओ",
-      "3rd": "थर्ड"
+      "3rd": "थर्ड",
+      "I": "आई",
+      "am": "एम",
+      "really": "रियली",
+      "sorry": "सॉरी",
+      "but": "बट",
+      "done": "डन",
+      "LKG": "एल के जी",
+      "UKG": "यू के जी",
+      "Thank": "थैंक",
+      "you": "यू"
     },
     "recording": "highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150:makeup=1.5,aecho=0.9:0.85:70|140:0.20|0.10"
   },
@@ -96,6 +106,13 @@
       "photo": "assets/photos/india-gate.jpg",
       "season": {
         "value": "July and August (page 5)",
+        "source": "book"
+      }
+    },
+    "राजा बलवंत सिंह कॉलेज, बिचपुरी, आगरा": {
+      "photo": "assets/photos/classroom.jpg",
+      "why": {
+        "value": "Ayushi studies here; Vivan phones Ayushi from nearby (page 2)",
         "source": "book"
       }
     }

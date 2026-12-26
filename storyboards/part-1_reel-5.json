@@ -1,0 +1,137 @@
+{
+  "output": "reels/part-1_reel-5.mp4",
+  "recording": "recordings/part-1.mp4",
+  "clips": [
+    [
+      739.5,
+      741.6
+    ],
+    [
+      743.1,
+      797.95
+    ],
+    [
+      803.6,
+      807.7
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "आयुषी विवान की बचपन की दोस्त थी, जहाँ से दोस्ती की शुरुआत होती है, जहाँ से इंसान भरोसा करना सीखता है।",
+      "image": "assets/photos/two-at-sunset.jpg",
+      "move": "in",
+      "focus": [
+        0.52,
+        0.55
+      ]
+    },
+    {
+      "text": "उन दोनों को ये भी नहीं समझ आता था कि लड़का-लड़की अलग होते हैं, तब भी उनका रिश्ता बिल्कुल साफ़ और मासूम था।",
+      "image": "assets/photos/mango-field.jpg",
+      "move": "in",
+      "focus": [
+        0.53,
+        0.5
+      ]
+    },
+    {
+      "text": "बचपन में उनका साथ ऐसा था कि स्कूल में एक ही बेंच पर बैठते,",
+      "image": "assets/photos/old-classroom.jpg",
+      "move": "in",
+      "focus": [
+        0.42,
+        0.6
+      ]
+    },
+    {
+      "text": "टिफ़िन शेयर करते, छुट्टी में एक ही जगह खेलते।\n",
+      "image": "assets/photos/banyan-tree.jpg",
+      "move": "left",
+      "focus": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "text": "LKG, UKG की दुनिया में बच्चों को कोई मतलब समझ नहीं आता, ना दूरी, ना शर्म, ना कोई फ़र्क।",
+      "image": "assets/photos/classroom.jpg",
+      "move": "left",
+      "focus": [
+        0.35,
+        0.5
+      ]
+    },
+    {
+      "text": "बस एक सरल-सी दोस्ती, जो बिना वजह बनती है और बिना किसी शर्त के चलती रहती है।",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "फिर जैसे-जैसे उम्र बढ़ी और स्कूल में समझ आई कि लड़का और लड़की भी अलग पहचान रखते हैं,",
+      "image": "assets/photos/window.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "दोनों ने थोड़ा-सा फ़ासला रखना शुरू कर दिया।",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "उस फ़ासले के बावजूद उनकी दोस्ती की जड़ें वहीं बचपन की मिट्टी में गहराई में दबी हुई थीं।\n",
+      "image": "assets/photos/banyan-tree.jpg",
+      "move": "in",
+      "focus": [
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "text": "बचपन की दोस्ती कुछ ऐसी ही होती है, जहाँ हर बात कहने की ज़रूरत नहीं पड़ती,",
+      "image": "assets/photos/two-at-sunset.jpg",
+      "move": "out",
+      "focus": [
+        0.52,
+        0.55
+      ]
+    },
+    {
+      "text": "जहाँ गलतफ़हमी से पहले समझ आ जाती है, जहाँ बहस से पहले हँसी आ जाती है,",
+      "image": "assets/photos/misty-mountain.jpg",
+      "move": "right",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "और जहाँ दूरी आने से पहले यादें पकड़ लेती हैं।\n",
+      "image": "assets/photos/mango-field.jpg",
+      "move": "out",
+      "focus": [
+        0.53,
+        0.5
+      ]
+    },
+    {
+      "text": "कहानी को आगे जानने के लिए सुनते रहिए। Thank you!",
+      "image": "assets/characters/cover.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

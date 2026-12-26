@@ -1,0 +1,128 @@
+{
+  "output": "reels/part-1_reel-3.mp4",
+  "recording": "recordings/part-1.mp4",
+  "clips": [
+    [
+      304.3,
+      314.6
+    ],
+    [
+      339.3,
+      369.0
+    ],
+    [
+      377.2,
+      392.6
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "उसी समय विवान के भैया जूते पहनते हुए बोले, “चल विवान, मैं बस स्टैंड की तरफ़ जा रहा हूँ, तुझे छोड़ दूँगा।”",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "विवान ने हल्की-सी हामी भर दी, पर उसके मन में एक अजीब-सी कसक उठी।\n",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "रास्ते भर विवान खिड़की से बाहर आती हवा को महसूस कर रहा था।",
+      "image": "assets/photos/misty-mountain.jpg",
+      "move": "right",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "उसका मन आधा पीछे छूटे हुए एहसासों में अटका था",
+      "image": "assets/photos/window.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "और आधा उस मुलाक़ात में, जो छह साल की दूरी को एक पल में मिटा सकती थी।",
+      "image": "assets/photos/classroom.jpg",
+      "move": "left",
+      "focus": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "text": "लेकिन आज इतना पास होकर भी वह मुलाक़ात अधूरी रह गई थी।",
+      "image": "assets/characters/vivan.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "शायद कुछ मुलाक़ातें इसलिए अधूरी रह जाती हैं,",
+      "image": "assets/photos/station-trains.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "text": "क्योंकि उनका मुकम्मल होना किसी और मोड़ पर तय होता है।",
+      "image": "assets/photos/forest-road.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "संभव है कि नियति ने उसके हिस्से में कुछ और ही कहानी लिख रखी हो, जो समय आने पर स्वयं अपना रास्ता बना ले।\n",
+      "image": "assets/photos/two-at-sunset.jpg",
+      "move": "in",
+      "focus": [
+        0.52,
+        0.55
+      ]
+    },
+    {
+      "text": "माहौल हल्का-फुल्का ही था कि पाँच बजे आयुषी का मैसेज आ गया, “बता, कहाँ मिल रहा है तू?”",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "विवान ने थोड़ा उदास होकर लिखा, “सॉरी यार, अब मैं घर आ गया हूँ।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "I am really sorry. मैं खुद मिलना चाहता था, but… I am sorry.”",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "out",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    }
+  ]
+}

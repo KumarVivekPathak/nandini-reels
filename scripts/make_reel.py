@@ -18,7 +18,9 @@ end in the middle of a sentence. "\n" in a text marks a paragraph break.
 move: in, out, left, right, up or down. focus: the point of the picture to keep.
 "recording": "recordings/page-001_part-1.m4a" uses a person's own reading, cleaned up and
 with a light echo, in place of the generated voice. Captions and scenes follow the recording,
-and words that could not be heard in it are listed.
+and words that could not be heard in it are listed. "clips": [[0.4, 25.6], [98.0, 121.5]] uses
+only those seconds of a long recording, joined in that order. The words of a recording are
+worked out once and kept beside it in a .words.json file.
 The voice, its speed, pronunciations ("say") and the colour look come from bible.json.
 """
 import argparse
@@ -236,36 +238,55 @@ def align(words, heard, say):
     return [(float(s), float(max(e, s + 0.05))) for s, e in zip(starts, ends)], doubtful
 
 
-def recorded(path, words, settings):
-    """Time the words of a recording, then cut its silent ends, clean it and add the echo."""
-    source = ROOT / path
-    key = hashlib.sha1(source.read_bytes() + json.dumps([words, settings, LEAD, TAIL],
-                                                        ensure_ascii=False).encode()).hexdigest()[:16]
-    wav, meta = CACHE / "voice" / f"{key}.wav", CACHE / "voice" / f"{key}.json"
-    if not meta.exists():
+def listen(source):
+    """Every heard word with its times. Slow, so the answer is kept beside the recording."""
+    kept = source.with_suffix(".words.json")
+    if not kept.exists():
         os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
         from faster_whisper import WhisperModel
 
-        wav.parent.mkdir(parents=True, exist_ok=True)
         raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(source), "-vn", "-f", "f32le", "-ac", "1",
                                        "-ar", "16000", "-"])
-        audio = np.frombuffer(raw, np.float32)
         segments, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(
-            audio, language="hi", beam_size=3, word_timestamps=True, condition_on_previous_text=False)
-        heard = [(w.word.strip(), w.start, w.end) for s in segments for w in s.words]
-        times, doubtful = align([w for w, _ in words], heard, settings["say"])
-        begin = max(0, times[0][0] - LEAD)
-        length = min(len(audio) / 16000, times[-1][1] + 0.4) - begin + TAIL - 0.4
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{begin:.3f}", "-i", str(source), "-vn", "-af",
-                        f"atrim=end={length - TAIL + 0.4:.3f},afade=t=in:d=0.05,{settings['recording']},apad",
-                        "-t", f"{length:.3f}", "-ac", "1", "-ar", "48000", str(wav)], check=True)
-        meta.write_text(json.dumps({"times": [(s - begin, e - begin) for s, e in times], "length": length,
-                                    "doubtful": doubtful, "heard": " ".join(w for w, _, _ in heard)},
-                                   ensure_ascii=False), encoding="utf-8")
-    saved = json.loads(meta.read_text(encoding="utf-8"))
-    print("heard:", saved["heard"])
-    print("check these words:", " ".join(saved["doubtful"]) or "none")
-    return wav, saved["times"], saved["length"]
+            np.frombuffer(raw, np.float32), language="hi", beam_size=1, temperature=0.0, word_timestamps=True,
+            condition_on_previous_text=False, vad_filter=True)
+        kept.write_text(json.dumps([(w.word.strip(), round(w.start, 2), round(w.end, 2))
+                                    for s in segments for w in s.words], ensure_ascii=False), encoding="utf-8")
+    return [w[:3] for w in json.loads(kept.read_text(encoding="utf-8"))]
+
+
+CLIP_GAP = 0.45   # silence between two joined clips
+
+
+def recorded(path, clips, words, settings):
+    """Cut the clips from a recording, clean them, add the echo, and time the words."""
+    source = ROOT / path
+    heard = listen(source)
+    if not clips:
+        clips = [[max(0, heard[0][1] - 0.1), heard[-1][2] + 0.4]]
+    said, now = [], LEAD
+    for a, b in clips:
+        said += [(w, now + s - a, now + min(e, b) - a) for w, s, e in heard if a <= (s + e) / 2 <= b]
+        now += b - a + CLIP_GAP
+    length = now - CLIP_GAP + TAIL
+    times, doubtful = align([w for w, _ in words], said, settings["say"])
+    print("heard:", " ".join(w for w, _, _ in said))
+    print("check these words:", " ".join(doubtful) or "none")
+
+    key = hashlib.sha1(json.dumps([str(path), source.stat().st_size, clips, settings, LEAD, TAIL, CLIP_GAP]
+                                  ).encode()).hexdigest()[:16]
+    wav = CACHE / "voice" / f"{key}.wav"
+    if not wav.exists():
+        wav.parent.mkdir(parents=True, exist_ok=True)
+        cut = "".join(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,"
+                      f"afade=t=out:st={b - a - 0.08:.3f}:d=0.08,apad=pad_dur={CLIP_GAP}[c{n}];"
+                      for n, (a, b) in enumerate(clips))
+        joined = "".join(f"[c{n}]" for n in range(len(clips)))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-filter_complex",
+                        f"{cut}{joined}concat=n={len(clips)}:v=0:a=1,aresample=48000,"
+                        f"aformat=channel_layouts=mono,adelay={int(LEAD * 1000)},{settings['recording']},apad[o]",
+                        "-map", "[o]", "-t", f"{length:.3f}", str(wav)], check=True)
+    return wav, times, length
 
 
 # ---------- captions ----------
@@ -410,7 +431,7 @@ def build(board_path):
     hidden = {n for scene, a, b in zip(scenes, first, ends) if not scene.get("captions", True) for n in range(a, b)}
     voice = bible["voice"]
     if "recording" in board:
-        wav, times, length = recorded(board["recording"], words, {k: voice[k] for k in ("recording", "say")})
+        wav, times, length = recorded(board["recording"], board.get("clips"), words, {k: voice[k] for k in ("recording", "say")})
     else:
         wav, times, length = narrate(words, {k: voice[k] for k in ("id", "speed", "say")})
     cuts = [0.0] + [max(0, times[n][0] - 0.1) for n in first[1:]]

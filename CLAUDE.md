@@ -8,7 +8,15 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 2. Install FFmpeg if it is missing.
 3. The user has no ElevenLabs or Gemini key. Everything must be free and need no key: a voice model that runs locally and free-licence photos.
 4. Build ONE reusable script that takes a small storyboard file and makes the finished reel. Never write new video code for each reel.
-5. The story reels start at printed page 5. Pages 1 to 4 are not made into reels; an intro in two parts, read from the book introduction on the back cover, takes their place.
+5. The story reels start at printed page 1, the page headed "1". The intro (two parts, from the back cover) comes before them.
+
+## Story parts read by the author
+
+- The user records a whole story part in one go (part 1 is printed pages 1 to 8) and wants 3 to 5 reels of about one minute cut from it, not every word. Where this differs from the rules below, it wins.
+- Choose the strongest passages in story order, cut only in pauses at sentence ends, and never change the speed.
+- In the storyboard, `recording` names the full recording and `clips` lists the seconds to use. Save as `reels/part-1_reel-1.mp4` and so on.
+- Captions follow what the author says, with the book's spelling. Leave out a sentence that was misread.
+- The full recordings stay out of the public repo (`recordings/` is ignored). They and their word times are in the project files under `recordings/`: copy them back before making more reels from one, so nothing has to be recorded or transcribed again.
 
 ## Story bible (bible.json, plus a references/ folder)
 
@@ -21,7 +29,7 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 ## Voice
 
-- The user found the generated voice too artificial and will read the book in their own voice (male), with a light echo added. Save each recording as recordings/page-005_part-1.<ext>, name it under `recording` in the storyboard, and use the echo setting in the bible for every reel.
+- The user found the generated voice too artificial and will read the book in their own voice (male), with a light echo added. Use the echo setting in the bible for every reel.
 - Don't make new reels with the generated voice (Kokoro `hf_alpha`) unless the user asks for it.
 - Read the page word for word. Do not summarise, translate, rewrite, skip or add anything. Leave out only page numbers and headers.
 - Calm, emotional storytelling pace, with natural pauses.
