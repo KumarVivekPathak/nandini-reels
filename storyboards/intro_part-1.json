@@ -1,0 +1,60 @@
+{
+  "output": "reels/intro_part-1.mp4",
+  "scenes": [
+    {
+      "text": "नंदिनी। कुमार विवेक पाठक।\n",
+      "image": "assets/characters/cover.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "captions": false
+    },
+    {
+      "text": "कुछ पल ऐसे होते हैं जो जीवन में अचानक आते हैं और बिना किसी शोर के भीतर गहरी छाप छोड़ जाते हैं।",
+      "image": "assets/characters/couple.jpg",
+      "move": "right",
+      "focus": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "text": "यह उपन्यास भरोसे का है, मौन का है,",
+      "image": "assets/characters/cover-hands.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "और उन अधूरे संवादों का है जो कहे बिना भी पूरी तरह महसूस हो जाते हैं।",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "इसमें ऐसे रिश्ते हैं जिन्हें कोई नाम देना आसान नहीं होता,",
+      "image": "assets/characters/vivan.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "लेकिन जिन्हें भुला पाना उससे कहीं अधिक कठिन होता है।",
+      "image": "assets/characters/nandini.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  ]
+}

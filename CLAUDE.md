@@ -6,9 +6,9 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 1. Save all these rules in CLAUDE.md so every future session follows them.
 2. Install FFmpeg if it is missing.
-3. Make one small test call each to Gemini speech and Gemini images. The key is a network secret that is added to requests automatically, so call the APIs over plain HTTPS. Don't look for the key or ask for it. If a call fails, tell the user exactly what to fix and stop.
+3. The user has no ElevenLabs or Gemini key. Everything must be free and need no key: a voice model that runs locally and free-licence photos.
 4. Build ONE reusable script that takes a small storyboard file and makes the finished reel. Never write new video code for each reel.
-5. Then ask the user for the first pages.
+5. The story reels start at printed page 5. Pages 1 to 4 are not made into reels; an intro in two parts, read from the book introduction on the back cover, takes their place.
 
 ## Story bible (bible.json, plus a references/ folder)
 
@@ -16,14 +16,16 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 - Characters: age, face, skin tone, hair, height, build, clothes, clothing colours, jewellery, personality.
 - Use the book's details exactly. Fill in only what is missing, to suit the story's region, period, season and social setting. Research real places, clothes and dishes when needed. Mark each detail "book" or "added".
 - Once a detail is set, never change it unless the book does, such as a new outfit or an older age. If a later page contradicts an "added" detail, follow the book, update the bible and tell the user.
-- Make one reference image for each main character and each recurring place. Send it with every image request that includes them, so faces and places stay the same.
+- The user supplies the pictures of the characters. Nandini and Vivan are in references/. When the book introduces another character, ask the user for that character's picture.
+- Use the user's pictures only as they are, cropped or slowly zoomed. Never alter a face or body, or make new poses of them.
 
 ## Voice
 
-- The user has no paid ElevenLabs plan, so don't use ElevenLabs. Use Gemini text-to-speech with one fixed Indian female voice: warm, natural, a storyteller, suited to the language of the book. Claude chooses it, saves its voice ID in the bible, and uses it for every reel.
+- One fixed Indian female Hindi voice: Kokoro `hf_alpha`, which runs locally. Its ID and speed are in the bible. Use it for every reel.
 - Read the page word for word. Do not summarise, translate, rewrite, skip or add anything. Leave out only page numbers and headers.
 - Calm, emotional storytelling pace, with natural pauses.
-- Get word timestamps for the finished audio from a Gemini transcription model, so captions and scene changes match the voice. Use the timestamps only for timing. Caption wording always comes from the book.
+- The voice model gives the time of each word, so captions and scene changes match the voice.
+- Fix a wrongly spoken word with a respelling under `voice.say` in the bible. The caption keeps the book's spelling.
 - Before generating, check that the text was read correctly from the PDF, especially Hindi letters and matras. If the extracted text is broken, read the page as an image. If a word is unclear, ask the user and don't guess.
 
 ## Reel length
@@ -34,9 +36,9 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 ## Images
 
-- Generate with a current Gemini image model that supports reference images. Vertical 9:16, 2K.
-- Photorealistic, like stills from a film: real skin texture, natural light, natural expressions, correct hands. No cartoon, painting or plastic look, and no text inside images.
-- People must not resemble any celebrity or real person.
+- Use real photos whose licence allows free commercial use and cropping (CC0, public domain, CC BY). Record each one in assets/photos/credits.json, and give the user the credit lines that CC BY photos need.
+- Choose photos that show places, objects, food, weather, hands and silhouettes. Don't present a recognisable stranger as a character.
+- They should look like stills from a film: natural light, sharp, at least 1080 pixels wide after cropping where possible. No cartoon or painting, and no large text or watermark.
 - One image for every 5 to 7 seconds of voice, showing what is being read at that moment.
 - Show dishes, rooms, weather and time of day as the book describes them.
 - Show romantic or painful scenes tastefully, through expressions and surroundings.
@@ -51,17 +53,28 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 ## Save tokens and credits
 
 - Reuse the script, bible, reference images and any scene that fits again.
-- Never regenerate audio or images that are already good. Retry a bad image at most twice.
+- Never regenerate audio or images that are already good.
 - Check each reel with one contact sheet of still frames, not frame by frame.
 - Keep messages short. Don't explain the code.
 
 ## For every page the user sends
 
 1. Update the bible with anything new.
-2. Split the page into reels, then make the voice, images and video.
+2. Split the page into reels, then find the photos and make the voice and video.
 3. Check that every word is spoken, captions match, faces match the references, and the video plays with sound.
 4. Save as `reels/page-012_part-1.mp4` and so on, using the real page number.
 5. Commit and push the reels, bible, references and script to GitHub.
 6. Reply only with: file names, length of each reel, details added, and any problem.
 
-For the very first page, make only the first reel, plus the main character reference images, and wait for the user's approval. After the user approves, make all reels for every page without asking.
+For the very first page, make only the first reel, and wait for the user's approval. After the user approves, make all reels for every page without asking.
+
+## How to make a reel
+
+The book PDF is in the repo. Its copied text has broken matras, so read the pages as images.
+
+```
+pip install -r requirements.txt
+python scripts/find_photo.py search "words"            # numbered previews
+python scripts/find_photo.py save "File:..." <name>     # saves to assets/photos/
+python scripts/make_reel.py storyboards/page-001_part-1.json --sheet
+```

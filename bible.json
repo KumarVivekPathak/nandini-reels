@@ -1,0 +1,110 @@
+{
+  "title": "Nandini",
+  "voice": {
+    "engine": "Kokoro-82M (Apache 2.0, runs locally)",
+    "id": "hf_alpha",
+    "speed": 0.9,
+    "say": {
+      "IIT": "आई आई टी",
+      "DRDO": "डी आर डी ओ",
+      "3rd": "थर्ड"
+    }
+  },
+  "look": {
+    "contrast": 1.04,
+    "saturation": 0.95,
+    "warmth": 0.02,
+    "vignette": 0.35
+  },
+  "characters": {
+    "नंदिनी": {
+      "english": "Nandini",
+      "reference": "references/nandini.jpg",
+      "hair": {
+        "value": "long, wavy, dark brown, worn loose",
+        "source": "added (user's picture)"
+      },
+      "clothes": {
+        "value": "off-white embroidered kurta with a sheer matching dupatta",
+        "source": "added (user's picture)"
+      },
+      "jewellery": {
+        "value": "small stud earrings, thin silver bracelet",
+        "source": "added (user's picture)"
+      }
+    },
+    "विवान": {
+      "english": "Vivan",
+      "reference": "references/vivan.jpg",
+      "hair": {
+        "value": "short, thick, black",
+        "source": "added (user's picture)"
+      },
+      "face": {
+        "value": "light stubble",
+        "source": "added (user's picture)"
+      },
+      "clothes": {
+        "value": "black shirt with rolled sleeves, light blue jeans",
+        "source": "added (user's picture)"
+      },
+      "jewellery": {
+        "value": "black wristwatch",
+        "source": "added (user's picture)"
+      },
+      "studies": {
+        "value": "B.Tech at Jamia Millia Islamia, Delhi, which he keeps secret; others think it is B.Sc. (page 5)",
+        "source": "book"
+      },
+      "home": {
+        "value": "a small town 50 km from Agra (page 2)",
+        "source": "book"
+      },
+      "skill": {
+        "value": "very good cook, known for South Indian food (page 3)",
+        "source": "book"
+      }
+    },
+    "आयुषी अग्रवाल": {
+      "english": "Ayushi Agrawal",
+      "reference": null,
+      "note": "picture needed from the user",
+      "who": {
+        "value": "Vivan's best friend from school; they have not met for six years (page 2)",
+        "source": "book"
+      },
+      "studies": {
+        "value": "biotechnology at Raja Balwant Singh College, Bichpuri, Agra (page 2)",
+        "source": "book"
+      },
+      "plan": {
+        "value": "DRDO training in Delhi in July and August (page 5)",
+        "source": "book"
+      }
+    }
+  },
+  "places": {
+    "DRDO, दिल्ली": {
+      "photo": "assets/photos/drdo-bhawan-2.jpg",
+      "why": {
+        "value": "Ayushi's training (page 5)",
+        "source": "book"
+      }
+    },
+    "दिल्ली": {
+      "photo": "assets/photos/india-gate.jpg",
+      "season": {
+        "value": "July and August (page 5)",
+        "source": "book"
+      }
+    }
+  },
+  "dishes": {},
+  "objects": {},
+  "colour_themes": {
+    "cover": {
+      "value": "golden yellow with black silhouettes and white lettering",
+      "source": "book cover"
+    }
+  }
+}

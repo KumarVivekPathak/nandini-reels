@@ -1,0 +1,41 @@
+{
+  "output": "reels/intro_part-2.mp4",
+  "scenes": [
+    {
+      "text": "ऐसे रिश्ते अक्सर अधूरे रह जाते हैं, फिर भी वे हमें भीतर से कहीं अधिक पूर्ण कर जाते हैं।",
+      "image": "assets/characters/couple.jpg",
+      "move": "left",
+      "focus": [
+        0.72,
+        0.5
+      ]
+    },
+    {
+      "text": "हर मुलाक़ात का उद्देश्य साथ रह जाना नहीं होता—कुछ",
+      "image": "assets/characters/cover-hands.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "लोग हमारी ज़िंदगी में सिर्फ़ इसलिए आते हैं ताकि हम स्वयं को थोड़ा बेहतर समझ सकें।",
+      "image": "assets/characters/nandini.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "कुछ रिश्ते मंज़िल नहीं होते, वे बस रास्ता दिखाने आते हैं।",
+      "image": "assets/characters/cover-silhouettes.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

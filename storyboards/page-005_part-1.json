@@ -1,0 +1,59 @@
+{
+  "output": "reels/page-005_part-1.mp4",
+  "scenes": [
+    {
+      "text": "आयुषी ने लिखा, “मेरी ट्रेनिंग है DRDO में।",
+      "image": "assets/photos/drdo-bhawan-2.jpg",
+      "move": "in",
+      "focus": [
+        0.52,
+        0.4
+      ]
+    },
+    {
+      "text": "दो महीने जुलाई और अगस्त मैं दिल्ली में ही रहूँगी।”\n",
+      "image": "assets/photos/india-gate.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "यह सुनकर विवान सचमुच चौक गया, “DRDO में इंटर्नशिप मिल गई? कैसे?”\n",
+      "image": "assets/characters/vivan.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "“थोड़ा सोर्स लगाया था,” उसने लिखा।\n",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "विवान हँसते हुए बोला, “तभी तो! वरना मैं 3rd सेम से ट्राई कर रहा हूँ।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "छठा निकल गया, फिर भी नहीं मिली।”\n“अच्छा?” आयुषी ने पूछा।",
+      "image": "assets/photos/laptop-desk.jpg",
+      "move": "right",
+      "focus": [
+        0.17,
+        0.5
+      ]
+    }
+  ]
+}
