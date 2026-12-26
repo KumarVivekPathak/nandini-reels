@@ -1,6 +1,6 @@
 # Nandini reels: standing rules
 
-Claude is the producer of a storytelling reel series based on "Nandini", a novel the user wrote and owns. The user sends the book a few pages at a time, as pasted text, PDF or doc. Turn every page into finished vertical reels that feel like a woman reading the book aloud over realistic scenes.
+Claude is the producer of a storytelling reel series based on "Nandini", a novel the user wrote and owns. The user sends the book a few pages at a time, as pasted text, PDF or doc. Turn every page into finished vertical reels that feel like the author reading the book aloud over realistic scenes.
 
 ## First-time setup
 
@@ -21,11 +21,12 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 
 ## Voice
 
-- One fixed Indian female Hindi voice: Kokoro `hf_alpha`, which runs locally. Its ID and speed are in the bible. Use it for every reel.
+- The user found the generated voice too artificial and will read the book in their own voice (male), with a light echo added. Save each recording as recordings/page-005_part-1.<ext>, name it under `recording` in the storyboard, and use the echo setting in the bible for every reel.
+- Don't make new reels with the generated voice (Kokoro `hf_alpha`) unless the user asks for it.
 - Read the page word for word. Do not summarise, translate, rewrite, skip or add anything. Leave out only page numbers and headers.
 - Calm, emotional storytelling pace, with natural pauses.
-- The voice model gives the time of each word, so captions and scene changes match the voice.
-- Fix a wrongly spoken word with a respelling under `voice.say` in the bible. The caption keeps the book's spelling.
+- The script times each word of the recording, so captions and scene changes match the voice. It lists words it could not hear: check those, and ask the user to record again if any were skipped or changed.
+- For the generated voice only, fix a wrongly spoken word with a respelling under `voice.say` in the bible. The caption keeps the book's spelling.
 - Before generating, check that the text was read correctly from the PDF, especially Hindi letters and matras. If the extracted text is broken, read the page as an image. If a word is unclear, ask the user and don't guess.
 
 ## Reel length

@@ -16,14 +16,19 @@ The scene texts, joined together, are the exact words of the page. A scene may
 end in the middle of a sentence. "\n" in a text marks a paragraph break.
 "captions": false leaves captions off a scene, for pictures that already show the words.
 move: in, out, left, right, up or down. focus: the point of the picture to keep.
+"recording": "recordings/page-001_part-1.m4a" uses a person's own reading, cleaned up and
+with a light echo, in place of the generated voice. Captions and scenes follow the recording,
+and words that could not be heard in it are listed.
 The voice, its speed, pronunciations ("say") and the colour look come from bible.json.
 """
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
+import unicodedata
 import urllib.request
 import wave
 from pathlib import Path
@@ -180,6 +185,89 @@ def narrate(words, settings):
     return wav, saved["times"], saved["length"]
 
 
+# ---------- a person's own recording ----------
+
+SAME_SOUND = str.maketrans({"ी": "ि", "ू": "ु", "ै": "े", "ौ": "ो", "ई": "इ", "ऊ": "उ", "ऐ": "ए", "औ": "ओ", "आ": "अ",
+                            "ा": None, "ँ": None, "ं": None, "़": None, "्": None, "ष": "श", "ण": "न", "ख": "क",
+                            "घ": "ग", "छ": "च", "झ": "ज", "ठ": "ट", "ढ": "ड", "थ": "त", "ध": "द", "फ": "प",
+                            "भ": "ब", "ृ": "र"})
+
+
+def sounds(word, say):
+    """A rough sound spelling, so small spelling differences do not matter."""
+    core = re.sub(r"[^\w\u0900-\u097f]", "", word)
+    text = unicodedata.normalize("NFD", say.get(core, core)).lower().translate(SAME_SOUND)
+    return re.sub(r"[^\w\u0900-\u097f]", "", text) or "-"
+
+
+def align(words, heard, say):
+    """Match the book's words to the heard (word, start, end) list. Returns times and doubtful words."""
+    a = [(c, n) for n, w in enumerate(words) for c in sounds(w, say)]
+    b = []
+    for word, start, end in heard:
+        letters = sounds(word, say)
+        step = (end - start) / len(letters)
+        b += [(c, start + k * step, start + (k + 1) * step) for k, c in enumerate(letters)]
+    score = np.zeros((len(a) + 1, len(b) + 1))
+    score[:, 0], score[0] = -np.arange(len(a) + 1) * 0.6, -np.arange(len(b) + 1) * 0.6
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            hit = 1 if a[i - 1][0] == b[j - 1][0] else -0.7
+            score[i, j] = max(score[i - 1, j - 1] + hit, score[i - 1, j] - 0.6, score[i, j - 1] - 0.6)
+    spans, hits = [[] for _ in words], [0] * len(words)
+    i, j = len(a), len(b)
+    while i and j:
+        same = a[i - 1][0] == b[j - 1][0]
+        if np.isclose(score[i, j], score[i - 1, j - 1] + (1 if same else -0.7)):
+            spans[a[i - 1][1]].append(b[j - 1][1:])
+            hits[a[i - 1][1]] += same
+            i, j = i - 1, j - 1
+        elif np.isclose(score[i, j], score[i - 1, j] - 0.6):
+            i -= 1
+        else:
+            j -= 1
+    known = [n for n in range(len(words)) if spans[n]]
+    if not known:
+        raise SystemExit("the recording does not match the text")
+    starts = np.interp(range(len(words)), known, [min(s for s, _ in spans[n]) for n in known])
+    ends = np.interp(range(len(words)), known, [max(e for _, e in spans[n]) for n in known])
+    starts = np.maximum.accumulate(starts)
+    doubtful = [w for n, w in enumerate(words) if hits[n] < 0.4 * len(sounds(w, say))]
+    return [(float(s), float(max(e, s + 0.05))) for s, e in zip(starts, ends)], doubtful
+
+
+def recorded(path, words, settings):
+    """Time the words of a recording, then cut its silent ends, clean it and add the echo."""
+    source = ROOT / path
+    key = hashlib.sha1(source.read_bytes() + json.dumps([words, settings, LEAD, TAIL],
+                                                        ensure_ascii=False).encode()).hexdigest()[:16]
+    wav, meta = CACHE / "voice" / f"{key}.wav", CACHE / "voice" / f"{key}.json"
+    if not meta.exists():
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        from faster_whisper import WhisperModel
+
+        wav.parent.mkdir(parents=True, exist_ok=True)
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(source), "-vn", "-f", "f32le", "-ac", "1",
+                                       "-ar", "16000", "-"])
+        audio = np.frombuffer(raw, np.float32)
+        segments, _ = WhisperModel("medium", device="cpu", compute_type="int8").transcribe(
+            audio, language="hi", beam_size=3, word_timestamps=True, condition_on_previous_text=False)
+        heard = [(w.word.strip(), w.start, w.end) for s in segments for w in s.words]
+        times, doubtful = align([w for w, _ in words], heard, settings["say"])
+        begin = max(0, times[0][0] - LEAD)
+        length = min(len(audio) / 16000, times[-1][1] + 0.4) - begin + TAIL - 0.4
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{begin:.3f}", "-i", str(source), "-vn", "-af",
+                        f"atrim=end={length - TAIL + 0.4:.3f},afade=t=in:d=0.05,{settings['recording']},apad",
+                        "-t", f"{length:.3f}", "-ac", "1", "-ar", "48000", str(wav)], check=True)
+        meta.write_text(json.dumps({"times": [(s - begin, e - begin) for s, e in times], "length": length,
+                                    "doubtful": doubtful, "heard": " ".join(w for w, _, _ in heard)},
+                                   ensure_ascii=False), encoding="utf-8")
+    saved = json.loads(meta.read_text(encoding="utf-8"))
+    print("heard:", saved["heard"])
+    print("check these words:", " ".join(saved["doubtful"]) or "none")
+    return wav, saved["times"], saved["length"]
+
+
 # ---------- captions ----------
 
 def stamp(t):
@@ -320,8 +408,11 @@ def build(board_path):
                 words[-1][1] = True
     ends = first[1:] + [len(words)]
     hidden = {n for scene, a, b in zip(scenes, first, ends) if not scene.get("captions", True) for n in range(a, b)}
-    settings = {k: bible["voice"][k] for k in ("id", "speed", "say")}
-    wav, times, length = narrate(words, settings)
+    voice = bible["voice"]
+    if "recording" in board:
+        wav, times, length = recorded(board["recording"], words, {k: voice[k] for k in ("recording", "say")})
+    else:
+        wav, times, length = narrate(words, {k: voice[k] for k in ("id", "speed", "say")})
     cuts = [0.0] + [max(0, times[n][0] - 0.1) for n in first[1:]]
     total = round(length * FPS)
 

@@ -3,3 +3,4 @@ onnxruntime
 opencv-python-headless
 espeakng-loader
 phonemizer-fork
+faster-whisper
