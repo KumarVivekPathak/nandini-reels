@@ -16,6 +16,9 @@ The scene texts, joined together, are the exact words of the page. A scene may
 end in the middle of a sentence. "\n" in a text marks a paragraph break.
 "captions": false leaves captions off a scene, for pictures that already show the words.
 move: in, out, left, right, up or down. focus: the point of the picture to keep.
+"video": "assets/footage/x.mp4" in place of "image" shows real moving footage, from "start"
+seconds in, cropped around "focus". Footage shorter than its scene is slowed down to fit, to half
+speed at most. scripts/cut_footage.py makes these files.
 "recording": "recordings/page-001_part-1.m4a" uses a person's own reading, cleaned up and
 with a light echo, in place of the generated voice. Captions and scenes follow the recording,
 and words that could not be heard in it are listed. "clips": [[0.4, 25.6], [98.0, 121.5]] uses
@@ -389,6 +392,40 @@ class Shot:
                               borderMode=cv2.BORDER_REPLICATE)
 
 
+def duration(path):
+    return float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
+
+
+class Footage:
+    """A moving scene, read frame by frame from a video file."""
+
+    @staticmethod
+    def speed(scene, seconds):
+        return min(1, (duration(ROOT / scene["video"]) - scene.get("start", 0) - 0.1) / seconds)
+
+    def __init__(self, scene, look, seconds):
+        self.look, self.name = look, scene["video"]
+        start = scene.get("start", 0)
+        speed = self.speed(scene, seconds)
+        x, y = scene.get("focus", [0.5, 0.5])
+        self.reader = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-ss", str(start), "-i", str(ROOT / self.name), "-an", "-vf",
+             f"setpts=PTS/{speed:.4f},fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+             f"crop={W}:{H}:'min(max(iw*{x}-ow/2,0),iw-ow)':'min(max(ih*{y}-oh/2,0),ih-oh)'",
+             "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+
+    def frame(self, p):
+        data = self.reader.stdout.read(W * H * 3)
+        if len(data) < W * H * 3:
+            raise SystemExit(f"{self.name} ended at {p:.0%} of its scene")
+        return self.look.colour(np.frombuffer(data, np.uint8).reshape(H, W, 3))
+
+    def close(self):
+        self.reader.kill()
+        self.reader.wait()
+
+
 def frames(scenes, cuts, total, look):
     """cuts[i] is the time scene i starts; neighbours overlap by FADE around each cut."""
     shots = {}
@@ -399,15 +436,21 @@ def frames(scenes, cuts, total, look):
             a = cuts[i] - (FADE / 2 if i else 0)
             b = (cuts[i + 1] + FADE / 2) if i + 1 < len(scenes) else total / FPS
             if a <= t < b:
-                shot = shots.get(i) or shots.setdefault(i, Shot(scene, look))
+                shot = shots.get(i) or shots.setdefault(i, Footage(scene, look, b - a) if "video" in scene
+                                                         else Shot(scene, look))
                 layers.append((shot.frame((t - a) / (b - a)), min(1, (t - a) / FADE) if i else 1))
             elif t >= b:
-                shots.pop(i, None)
+                shot = shots.pop(i, None)
+                if isinstance(shot, Footage):
+                    shot.close()
         out = layers[0][0]
         for img, alpha in layers[1:]:
             alpha = alpha * alpha * (3 - 2 * alpha)
             out = cv2.addWeighted(out, 1 - alpha, img, alpha, 0)
         yield look.darken_edges(out)
+    for shot in shots.values():
+        if isinstance(shot, Footage):
+            shot.close()
 
 
 # ---------- main ----------
@@ -436,6 +479,11 @@ def build(board_path):
         wav, times, length = narrate(words, {k: voice[k] for k in ("id", "speed", "say")})
     cuts = [0.0] + [max(0, times[n][0] - 0.1) for n in first[1:]]
     total = round(length * FPS)
+    short = [f"{scene['video']} is too short for a scene of {b - a:.1f}s: {scene['text'].strip()}"
+             for scene, a, b in zip(scenes, cuts, cuts[1:] + [length])
+             if "video" in scene and Footage.speed(scene, b - a + FADE) < 0.5]
+    if short:
+        raise SystemExit("\n".join(short))
 
     out = ROOT / board["output"]
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -460,8 +508,7 @@ def build(board_path):
 
 
 def contact_sheet(video, count=12):
-    length = float(subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]))
+    length = duration(video)
     sheet = CACHE / "sheets" / (Path(video).stem + ".jpg")
     sheet.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf",

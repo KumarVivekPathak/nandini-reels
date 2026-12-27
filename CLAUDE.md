@@ -18,6 +18,13 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 - Captions follow what the author says, with the book's spelling. Leave out a sentence that was misread.
 - The full recordings stay out of the public repo (`recordings/` is ignored). They and their word times are in the project files under `recordings/`: copy them back before making more reels from one, so nothing has to be recorded or transcribed again.
 
+## Story parts without a recording (part 2 onwards)
+
+- A recording by the author sounds best: use it whenever there is one. Without one, `scripts/read_aloud.py` reads the storyboard in the author's own voice, copied from a short piece of the part 1 recording (`recordings/author.wav`, kept in the project files under `recordings/voice/`, never in this public repo). Use that voice only for reels of this book.
+- Read these parts word for word, in one or two reels each, page by page.
+- From part 3 on the user wants real moving video, not stills. Use free footage whose licence allows commercial use and cropping, trimmed into assets/footage/ and recorded in assets/footage/credits.json. In the storyboard, use `video` in place of `image`.
+- The user also wants the characters to be seen acting and speaking. No free tool here can do that, and the faces in their pictures must not be animated. Show places, objects, weather, hands or people from behind.
+
 ## Story bible (bible.json, plus a references/ folder)
 
 - Record every character, place, dish, important object and colour theme the book mentions.
@@ -86,4 +93,8 @@ pip install -r requirements.txt
 python scripts/find_photo.py search "words"            # numbered previews
 python scripts/find_photo.py save "File:..." <name>     # saves to assets/photos/
 python scripts/make_reel.py storyboards/page-001_part-1.json --sheet
+
+# only when there is no recording (needs its own Python 3.11 environment)
+pip install -r requirements-voice.txt
+python scripts/read_aloud.py storyboards/part-2_reel-1.json
 ```

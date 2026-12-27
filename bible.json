@@ -17,7 +17,13 @@
       "LKG": "एल के जी",
       "UKG": "यू के जी",
       "Thank": "थैंक",
-      "you": "यू"
+      "you": "यू",
+      "Done": "डन",
+      "20–25": "बीस पच्चीस",
+      "DLF": "डी एल एफ़",
+      "INA": "आइ. एन. ए.",
+      "15": "पंद्रह",
+      "त्योहारों": "त्यौहारों"
     },
     "recording": "highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150:makeup=1.5,aecho=0.9:0.85:70|140:0.20|0.10"
   },
@@ -92,6 +98,15 @@
         "value": "DRDO training in Delhi in July and August (page 5)",
         "source": "book"
       }
+    },
+    "सलोनी": {
+      "english": "Saloni",
+      "reference": null,
+      "note": "only named so far; picture needed if they appear in a scene",
+      "who": {
+        "value": "Ayushi's friend from college in Agra, with Ayushi in Delhi (page 9)",
+        "source": "book"
+      }
     }
   },
   "places": {
@@ -113,6 +128,48 @@
       "photo": "assets/photos/classroom.jpg",
       "why": {
         "value": "Ayushi studies here; Vivan phones Ayushi from nearby (page 2)",
+        "source": "book"
+      }
+    },
+    "रेड फोर्ट, दिल्ली": {
+      "photo": "assets/photos/red-fort-2.jpg",
+      "why": {
+        "value": "Vivan and Ayushi were to see it together; Ayushi goes first (pages 9 and 10)",
+        "source": "book"
+      }
+    },
+    "लोटस टेम्पल, दिल्ली": {
+      "photo": "assets/photos/lotus-temple.jpg",
+      "why": {
+        "value": "Vivan says it is near home, in truth 20 to 25 km from where Ayushi is (page 10)",
+        "source": "book"
+      }
+    },
+    "इस्कॉन टेम्पल, दिल्ली": {
+      "photo": "assets/photos/iskcon-temple.jpg",
+      "why": {
+        "value": "Vivan offers to take Ayushi there (page 10)",
+        "source": "book"
+      }
+    },
+    "कनॉट प्लेस, दिल्ली": {
+      "photo": "assets/footage/connaught-place.mp4",
+      "why": {
+        "value": "Ayushi visits it (page 10)",
+        "source": "book"
+      }
+    },
+    "दिल्ली हाट INA": {
+      "photo": "assets/footage/market-bags.mp4",
+      "why": {
+        "value": "Ayushi visits it (page 10)",
+        "source": "book"
+      }
+    },
+    "DLF मॉल और सरोजिनी, दिल्ली": {
+      "photo": "assets/footage/mall.mp4",
+      "why": {
+        "value": "Ayushi visits both (page 10)",
         "source": "book"
       }
     }

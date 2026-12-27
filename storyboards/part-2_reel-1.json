@@ -1,0 +1,125 @@
+{
+  "output": "reels/part-2_reel-1.mp4",
+  "recording": "recordings/part-2_reel-1.wav",
+  "scenes": [
+    {
+      "text": "अब विवान खुश था कि आयुषी से दिल्ली में ही मुलाक़ात होगी,",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "जहाँ न कोई पहचानने वाला होगा, न ही रोकने टोकने वाला।",
+      "video": "assets/footage/night-signs.mp4"
+    },
+    {
+      "text": "एक अनजान शहर में बचपन के बिछड़े दोस्त मिलने वाले थे, ये सोचकर ही उसके चेहरे पर मुस्कान आ जाती थी।\n",
+      "image": "assets/photos/two-at-sunset.jpg",
+      "move": "in",
+      "focus": [
+        0.52,
+        0.55
+      ]
+    },
+    {
+      "text": "कुछ दिन बाद दिल्ली से आयुषी की तस्वीरें आने लगीं।",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "वो अलग-अलग जगह घूम रही थी और इंस्टाग्राम पर फोटो डाल रही थी।",
+      "video": "assets/footage/connaught-place.mp4"
+    },
+    {
+      "text": "उसकी स्टोरी में बार-बार सलोनी का नाम दिख रहा था तो विवान ने पूछा, “दिल्ली में नई दोस्त बना ली क्या?”\n",
+      "image": "assets/characters/vivan.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "आयुषी ने हँसकर लिखा, “नहीं, ये तो मेरी कॉलेज वाली ही है आगरा की।”\n",
+      "image": "assets/photos/classroom.jpg",
+      "move": "left",
+      "focus": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "text": "“अच्छा सही है, मस्त घूमो और हाँ, रेड फोर्ट साथ चलेंगे।",
+      "video": "assets/footage/red-fort-wall.mp4"
+    },
+    {
+      "text": "मैं अगस्त में आ रहा हूँ।” “Done.” आयुषी ने तुरंत रिप्लाई किया।\n",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "out",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "text": "घर पर विवान की छुट्टियाँ खत्म हो रही थीं और उधर आयुषी दिल्ली में जमकर घूम रही थी।",
+      "video": "assets/footage/connaught-corridor.mp4"
+    },
+    {
+      "text": "एक दिन विवान ने उसकी स्टोरी में रेड फोर्ट की फोटो देखीं।\n",
+      "image": "assets/photos/red-fort-2.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.45
+      ]
+    },
+    {
+      "text": "उसने फौरन मैसेज किया, “यार ये तो गलत बात है। वादा तो हमारे साथ जाने का था और तू अकेले चली गई?”\n",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "out",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "text": "तस्वीर देखते ही विवान का मन थोड़ा उदास हो गया।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "उसे बिलकुल वैसा महसूस हुआ जैसे बच्चे का पसंदीदा खिलौना टूट जाए।",
+      "image": "assets/photos/old-classroom.jpg",
+      "move": "in",
+      "focus": [
+        0.42,
+        0.6
+      ]
+    },
+    {
+      "text": "आयुषी ने तुरंत लिखा, “अरे तेरे साथ फिर से चल लेंगे। परेशान क्यों हो रहा है?”",
+      "video": "assets/footage/market-beads.mp4"
+    },
+    {
+      "text": "विवान ने ऊपर से तो कहा, “ठीक है, कोई बात नहीं।”",
+      "image": "assets/characters/vivan.jpg",
+      "move": "out",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  ]
+}

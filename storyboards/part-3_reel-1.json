@@ -1,0 +1,78 @@
+{
+  "output": "reels/part-3_reel-1.mp4",
+  "recording": "recordings/part-3_reel-1.wav",
+  "scenes": [
+    {
+      "text": "जुलाई का अंतिम सप्ताह चल रहा था। एक लंबी यात्रा के बाद,",
+      "video": "assets/footage/train-arriving.mp4"
+    },
+    {
+      "text": "विवान ने दिल्ली की धूल-भरी हवा में साँस ली।",
+      "video": "assets/footage/delhi-dusk.mp4"
+    },
+    {
+      "text": "दिल्ली पहुँचते ही, उसने अपना फ़ोन निकाला और आयुषी को एक मैसेज भेज दिया,",
+      "video": "assets/footage/night-signs.mp4"
+    },
+    {
+      "text": "“मैं दिल्ली आ गया हूँ। कब और कहाँ मुलाकात हो सकती है?”\n",
+      "video": "assets/footage/india-gate.mp4"
+    },
+    {
+      "text": "कुछ घंटों बाद आयुषी का जवाब आया, जो उसकी सारी उत्सुकता पर पानी फेरने वाला था।",
+      "video": "assets/footage/lotus-temple-near.mp4"
+    },
+    {
+      "text": "“मैं तीन दिन बाद घर जा रही हूँ, फिर चार दिन रुककर वापस आऊँगी, उसके बाद प्लान करते हैं।”\n",
+      "video": "assets/footage/train-passing.mp4"
+    },
+    {
+      "text": "विवान को लगा जैसे एक बार फिर किस्मत उन्हें मिलने से रोकना चाह रही है।",
+      "video": "assets/footage/connaught-corridor.mp4"
+    },
+    {
+      "text": "‘तीन दिन बाद जाएगी, चार दिन रुककर आएगी…",
+      "video": "assets/footage/railway-tracks.mp4"
+    },
+    {
+      "text": "और फिर अगस्त का महीना तो त्योहारों से भरा है।",
+      "video": "assets/footage/market-bags.mp4"
+    },
+    {
+      "text": "15 अगस्त,",
+      "video": "assets/footage/red-fort-wall.mp4"
+    },
+    {
+      "text": "फिर रक्षाबंधन,",
+      "video": "assets/footage/thread.mp4"
+    },
+    {
+      "text": "और उसके बाद उसे ख़ुद जन्माष्टमी के लिए बाहर जाना है,’ उसने मन-ही-मन हिसाब लगाया।",
+      "video": "assets/footage/diya.mp4"
+    },
+    {
+      "text": "‘मुलाकात का कोई सही समय बन ही नहीं पा रहा है।’",
+      "video": "assets/footage/jantar-mantar.mp4"
+    },
+    {
+      "text": "उसके दिल में एक निराशा भरी आवाज़ गूँजी शायद नियति ही नहीं चाहती कि वे दोनों मिलें।\n",
+      "video": "assets/footage/train-leaving.mp4"
+    },
+    {
+      "text": "तभी, उसके मन में एक विचार आया। आयुषी रक्षाबंधन पर तो घर जाएगी ही।",
+      "video": "assets/footage/birds-over-delhi.mp4"
+    },
+    {
+      "text": "क्यों न उसी के साथ चला जाए? कम से कम सफ़र तो साथ होगा।",
+      "video": "assets/footage/window-view.mp4"
+    },
+    {
+      "text": "उसने तुरंत आयुषी को मैसेज किया, “तुम रक्षाबंधन पर घर जा रही हो, है न?”",
+      "video": "assets/footage/lotus-temple.mp4"
+    },
+    {
+      "text": "आयुषी का छोटा-सा जवाब आया, “लौट कर बताती हूँ। साथ चलेंगे।”",
+      "video": "assets/footage/tracks-sunset.mp4"
+    }
+  ]
+}

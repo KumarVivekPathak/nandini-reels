@@ -1,0 +1,131 @@
+{
+  "output": "reels/part-2_reel-2.mp4",
+  "recording": "recordings/part-2_reel-2.wav",
+  "scenes": [
+    {
+      "text": "लेकिन मन में वही बात घूम रही थी, पहली बार किसी जगह जाने का मज़ा ही अलग होता है।",
+      "image": "assets/characters/vivan-close.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "text": "दूसरी बार जाना सिर्फ़ औपचारिक-सा लगता है। विवान चाहता था कि दोनों पहली बार एक साथ रेड फोर्ट देखें।\n",
+      "video": "assets/footage/red-fort-towers.mp4"
+    },
+    {
+      "text": "फिर भी उसने लिखा, “जहाँ घूमना है घूमो। मेरे कहने से कोई रुकने वाला थोड़ी है। मेरा कोई अधिकार भी नहीं है किसी पर।”",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "लेकिन दोस्ती का हल्का सा हक़ जताते हुए बोला, “सब लोग दोस्तों को बार-पब-क्लब ले जाते हैं।",
+      "image": "assets/characters/vivan.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "text": "अब तू मेरे साथ मंदिर चलेगी लोटस टेम्पल",
+      "video": "assets/footage/lotus-temple-near.mp4"
+    },
+    {
+      "text": "और इस्कॉन टेम्पल। ये मेरे घर के पास ही हैं।”\n",
+      "image": "assets/photos/iskcon-temple.jpg",
+      "move": "in",
+      "focus": [
+        0.33,
+        0.45
+      ]
+    },
+    {
+      "text": "आयुषी ने पूछा, “कितना पास है ऐसे कह रहा है?”\n",
+      "image": "assets/photos/messaging-phone.jpg",
+      "move": "out",
+      "focus": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "text": "“इतना मान ले कि खाना खाने के बाद टहलते-टहलते कभी-कभी लोटस टेम्पल के गेट तक पहुँच जाते हैं।”\n",
+      "image": "assets/photos/lotus-temple.jpg",
+      "move": "in",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "text": "असल में उसे पता था कि वो चाहे जहाँ चली जाए,",
+      "video": "assets/footage/metro.mp4"
+    },
+    {
+      "text": "इस्कॉन और लोटस टेम्पल नहीं जाएगी",
+      "image": "assets/photos/iskcon-temple.jpg",
+      "move": "out",
+      "focus": [
+        0.33,
+        0.45
+      ]
+    },
+    {
+      "text": "क्योंकि वह उसकी लोकेशन से लगभग 20–25 किलोमीटर दूर थे।\n",
+      "image": "assets/photos/delhi-street.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "text": "उधर आयुषी मज़े से दिल्ली घूम रही थी कभी रेड फोर्ट,",
+      "video": "assets/footage/red-fort-wall.mp4"
+    },
+    {
+      "text": "कभी इंडिया गेट,\n",
+      "video": "assets/footage/india-gate.mp4"
+    },
+    {
+      "text": "कभी DLF मॉल,",
+      "video": "assets/footage/mall.mp4"
+    },
+    {
+      "text": "कभी कनॉट प्लेस, कभी सरोजिनी,\n",
+      "video": "assets/footage/connaught-place.mp4"
+    },
+    {
+      "text": "तो कभी दिल्ली हाट INA.\n",
+      "video": "assets/footage/market-bags.mp4"
+    },
+    {
+      "text": "उसे देखकर ऐसा लगता था जैसे पिंजरे में रहने वाले पक्षी को अचानक खुला आसमान मिल गया हो,",
+      "video": "assets/footage/birds-over-delhi.mp4"
+    },
+    {
+      "text": "और अब वह पूरी दुनिया को अपने पंखों में समेट लेना चाहता हो।",
+      "video": "assets/footage/delhi-dusk.mp4"
+    },
+    {
+      "text": "उसे पता था कि दो महीने बाद उसे फिर आगरा लौट जाना है,",
+      "image": "assets/photos/station-trains.jpg",
+      "move": "in",
+      "focus": [
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "text": "इसलिए वह इन दो महीनों में दिल्ली का हर कोना घूम लेना चाहती थी।",
+      "video": "assets/footage/market-beads.mp4"
+    }
+  ]
+}
