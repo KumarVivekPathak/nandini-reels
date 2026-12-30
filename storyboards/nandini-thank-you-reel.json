@@ -1,0 +1,309 @@
+{
+ "output": "reels/nandini-thank-you-reel.mp4",
+ "caption_y": 1440,
+ "music": "assets/music.mp3",
+ "lines": [
+  {
+   "text": "साल ख़त्म होने से पहले, एक thank you बाकी है।",
+   "seconds": 3.3,
+   "captions": [
+    {
+     "text": "साल ख़त्म होने से पहले,"
+    },
+    {
+     "text": "एक thank you बाकी है।",
+     "show": false
+    }
+   ],
+   "shots": [
+    {
+     "image": "assets/cartoon/scene1a.png",
+     "clip": "assets/cartoon/scene1a.mp4",
+     "still_camera": true,
+     "share": 0.515,
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": [
+      [
+       0.55,
+       0.35
+      ],
+      [
+       0.55,
+       0.35
+      ]
+     ],
+     "big": "एक thank you<br>बाकी है",
+     "big_y": 1200
+    },
+    {
+     "image": "assets/cartoon/scene1b.png",
+     "share": 0.485,
+     "fade": 0.2,
+     "zoom": [
+      1.06,
+      1.16
+     ],
+     "focus": [
+      [
+       0.5,
+       0.56
+      ],
+      [
+       0.5,
+       0.56
+      ]
+     ],
+     "clock": [
+      "11:51",
+      "11:52"
+     ],
+     "screen": [
+      [
+       0.224,
+       0.4265
+      ],
+      [
+       0.8,
+       0.4265
+      ],
+      [
+       0.8,
+       0.7095
+      ],
+      [
+       0.224,
+       0.7095
+      ]
+     ],
+     "out": "sunlight"
+    }
+   ]
+  },
+  {
+   "text": "जिसने बिना किसी स्वार्थ के, आपके लिए कुछ अच्छा किया।",
+   "seconds": 3.3,
+   "captions": [
+    {
+     "text": "जिसने बिना किसी स्वार्थ के,"
+    },
+    {
+     "text": "आपके लिए कुछ अच्छा किया।"
+    }
+   ],
+   "shots": [
+    {
+     "image": "assets/cartoon/scene2.png",
+     "clip": "assets/cartoon/scene2.mp4",
+     "fade": 0.45,
+     "use": [
+      5,
+      80
+     ],
+     "zoom": [
+      1.06,
+      1.06
+     ],
+     "focus": [
+      [
+       0.35,
+       0.45
+      ],
+      [
+       0.65,
+       0.45
+      ]
+     ],
+     "in": "sunlight"
+    }
+   ]
+  },
+  {
+   "text": "या सिर्फ़ अपनी मौजूदगी से, ये साल ख़ास बना दिया।",
+   "seconds": 3.3,
+   "captions": [
+    {
+     "text": "या सिर्फ़ अपनी मौजूदगी से,"
+    },
+    {
+     "text": "ये साल ख़ास बना दिया।"
+    }
+   ],
+   "shots": [
+    {
+     "image": "assets/cartoon/scene3a.png",
+     "clip": "assets/cartoon/scene3a.mp4",
+     "share": 0.485,
+     "use": [
+      8,
+      48
+     ],
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "focus": [
+      [
+       0.5,
+       0.45
+      ],
+      [
+       0.5,
+       0.45
+      ]
+     ]
+    },
+    {
+     "image": "assets/cartoon/scene3b.png",
+     "clip": "assets/cartoon/scene3b.mp4",
+     "share": 0.515,
+     "use": [
+      20,
+      48
+     ],
+     "zoom": [
+      1.09,
+      1.03
+     ],
+     "focus": [
+      [
+       0.5,
+       0.42
+      ],
+      [
+       0.5,
+       0.42
+      ]
+     ],
+     "out": "fade_colour"
+    }
+   ]
+  },
+  {
+   "text": "वो दूर हो, तब भी बता दीजिए।",
+   "seconds": 2.7,
+   "captions": [
+    {
+     "text": "वो दूर हो,"
+    },
+    {
+     "text": "तब भी बता दीजिए।"
+    }
+   ],
+   "shots": [
+    {
+     "image": "assets/cartoon/scene4.png",
+     "clip": "assets/cartoon/scene4.mp4",
+     "use": [
+      3,
+      31
+     ],
+     "still_camera": "first",
+     "fade": 0.45,
+     "zoom": [
+      1.03,
+      1.09
+     ],
+     "focus": [
+      [
+       0.5,
+       0.5
+      ],
+      [
+       0.5,
+       0.5
+      ]
+     ],
+     "types": "Thank you.",
+     "screen": [
+      [
+       0.307,
+       0.2595
+      ],
+      [
+       0.703,
+       0.2595
+      ],
+      [
+       0.703,
+       0.7195
+      ],
+      [
+       0.307,
+       0.7195
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "आपकी ज़िंदगी की नंदिनी कौन है, जिसने 2026 को इतना ख़ास बना दिया?",
+   "seconds": 4.9,
+   "captions": [
+    {
+     "text": "आपकी ज़िंदगी की नंदिनी कौन है,",
+     "show": false
+    },
+    {
+     "text": "जिसने 2026 को"
+    },
+    {
+     "text": "इतना ख़ास बना दिया?"
+    }
+   ],
+   "shots": [
+    {
+     "image": "assets/cartoon/scene5.png",
+     "clip": "assets/cartoon/scene5.mp4",
+     "match": 0,
+     "use": [
+      1,
+      160
+     ],
+     "zoom": [
+      1.0,
+      1.09
+     ],
+     "focus": [
+      [
+       0.34,
+       0.36
+      ],
+      [
+       0.34,
+       0.36
+      ]
+     ],
+     "big": "आपकी ज़िंदगी की<br>नंदिनी कौन है?",
+     "big_y": 372
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "image": "references/cover-front.jpg",
+  "seconds": 2.5,
+  "y": 250,
+  "height": 880,
+  "text_y": 1210,
+  "text": [
+   [
+    "नंदिनी",
+    84,
+    112
+   ],
+   [
+    "कुमार विवेक पाठक",
+    56,
+    92
+   ],
+   [
+    "Amazon पर उपलब्ध",
+    46,
+    80
+   ]
+  ]
+ }
+}

@@ -25,6 +25,15 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 - From part 3 on the user wants real moving video, not stills. Use free footage whose licence allows commercial use and cropping, trimmed into assets/footage/ and recorded in assets/footage/credits.json. In the storyboard, use `video` in place of `image`.
 - The user also wants the characters to be seen acting and speaking. No free tool here can do that, and the faces in their pictures must not be animated. Show places, objects, weather, hands or people from behind.
 
+## Cartoon reels (moving characters)
+
+- The user wants cartoon characters who really move, not still pictures that slide. Such a reel is made of short animated clips, one per shot, and its own brief wins where it differs from the rules here.
+- Faces: use `references/cartoon-vivan-nandini.png` for Vivan and Nandini in every cartoon reel, so they always look the same. These are drawings, not edits of the user's photo.
+- `scripts/draw_picture.py` draws a shot (FLUX.2 klein 4B, Apache 2.0, with the faces as reference pictures). `scripts/animate_picture.py` makes it move (FastWan2.2 5B, Apache 2.0). Both run on the CPU without a key: about 5 minutes for a picture and 10 to 20 for a clip. Run one at a time.
+- `scripts/living_picture.py` is for close looks at a face: it adds breathing, a blink, wind and moving water without redrawing anything. The animation model changes small faces.
+- `scripts/make_cartoon_reel.py storyboards/<name>.json --sheet` joins the clips with captions, clock, chat, voice and cover.
+- Never use a robotic voice. Without the user's recording, make the reel silent and ask for it. With one, add `recording` and `parts` (start and end second of each line) to the storyboard; scenes and captions then follow the voice.
+
 ## Story bible (bible.json, plus a references/ folder)
 
 - Record every character, place, dish, important object and colour theme the book mentions.

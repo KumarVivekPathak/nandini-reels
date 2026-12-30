@@ -1,0 +1,9 @@
+torch
+torchvision
+diffusers>=0.44
+transformers
+accelerate
+safetensors
+sentencepiece
+ftfy
+pillow
