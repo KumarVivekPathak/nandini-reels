@@ -32,6 +32,7 @@ Claude is the producer of a storytelling reel series based on "Nandini", a novel
 - `scripts/draw_picture.py` draws a shot (FLUX.2 klein 4B, Apache 2.0, with the faces as reference pictures). `scripts/animate_picture.py` makes it move (FastWan2.2 5B, Apache 2.0). Both run on the CPU without a key: about 5 minutes for a picture and 10 to 20 for a clip. Run one at a time.
 - `scripts/living_picture.py` is for close looks at a face: it adds breathing, a blink, wind and moving water without redrawing anything. The animation model changes small faces.
 - `scripts/make_cartoon_reel.py storyboards/<name>.json --sheet` joins the clips with captions, clock, chat, voice and cover.
+- Sound: `scripts/polish_voice.py` makes the user's voice fuller with a clear echo (`echo`, 1.15 was used first) and plays soft piano underneath (`music`, `music_level`). `--sound` redoes only the sound of a finished reel. Remove room noise from the recording first (MossFormer2_SE_48K, Apache 2.0). The piano sounds need a credit: Salamander Grand Piano, Alexander Holm, CC BY 3.0.
 - Never use a robotic voice. Without the user's recording, make the reel silent and ask for it. With one, add `recording` and `parts` (start and end second of each line) to the storyboard; scenes and captions then follow the voice.
 
 ## Story bible (bible.json, plus a references/ folder)

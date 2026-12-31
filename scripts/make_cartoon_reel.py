@@ -10,6 +10,7 @@ All text is drawn by the browser, so Hindi matras and joined letters stay whole.
 import argparse, json, re, subprocess, tempfile, wave
 from pathlib import Path
 import cv2, numpy as np
+import polish_voice
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS, RATE = 1080, 1920, 30, 48000
@@ -253,7 +254,7 @@ def fit(board):
         return out, t, 1.0
     d = [b - a for a, b in board["parts"]]
     n = len(d) - 1
-    gap = min(0.40, max(0.12, (MAX_VOICE - lead - 0.2 - sum(d)) / n))
+    gap = min(0.45, max(0.12, (MAX_VOICE - lead - 0.2 - sum(d)) / n))
     speed = max(1.0, sum(d) / (MAX_VOICE - lead - 0.2 - gap * n))
     if speed > MAX_SPEED + 1e-3:
         raise SystemExit(f"The voice is too long: {sum(d):.1f}s of speech needs {speed:.2f}x speed, over {MAX_SPEED}x.")
@@ -274,12 +275,50 @@ def sent_sound():
     return (np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.sin(np.pi * t / 0.16) ** 2).astype(np.float32)
 
 
+def sound(board, lines, speed, total, events, silent, out, n):
+    """Voice on the timeline, polished, with music and small effects, joined to the pictures."""
+    size = int(total * RATE)
+    x = np.zeros(size + RATE)
+    if board.get("recording"):
+        for (t, d), (a, b) in zip(lines, board["parts"]):
+            part = pcm(ROOT / board["recording"], f"atrim={max(0, a - .06)}:{b + .12},asetpts=N/SR/TB" + (f",atempo={speed:.4f}" if speed > 1 else ""))
+            m = int(RATE * .02); part[:m] *= np.linspace(0, 1, m); part[-2 * m:] *= np.linspace(1, 0, 2 * m)
+            part = part * (.09 / max(1e-4, np.sqrt((part[np.abs(part) > 0.01] ** 2).mean())))
+            p = max(0, int((t - .06 / speed) * RATE)); x[p:p + len(part)] += part
+    mixed = polish_voice.polish(x, board.get("echo", 1.0)) if board.get("recording") else np.zeros((len(x), 2))
+    if board.get("music"):
+        m = board["music"]
+        if isinstance(m, str):
+            music = np.repeat(pcm(ROOT / m)[:, None], 2, 1)
+        else:                                       # "scenes": the piano follows the shots
+            at = {"start": 0, "end": total + .8, "cover": lines[-1][0] + lines[-1][1] + .2, **{f"line{i + 1}": max(0, l[0] - .12) for i, l in enumerate(lines)}}
+            music = polish_voice.piano(ROOT / m["samples"], [[at.get(a, a), at.get(b, b), *rest] for a, b, *rest in m["scenes"]], total)
+        fade = np.clip((total - np.arange(len(music)) / RATE) / 1.1, 0, 1)[:, None]
+        mixed = polish_voice.mix(mixed, (music * fade)[:len(mixed)], board.get("music_level", .3))
+    for name, snd, g in (("tick", tick(), 0.05), ("sent", sent_sound(), 0.03)):
+        if name in events:
+            p = int(events[name] * RATE); mixed[p:p + len(snd)] += (snd * g)[:, None]
+    mixed = mixed[:size]; mixed = mixed / max(1.0, np.abs(mixed).max() * 1.02)
+    with tempfile.TemporaryDirectory() as d:
+        w = Path(d) / "v.wav"
+        with wave.open(str(w), "wb") as o:
+            o.setnchannels(2); o.setsampwidth(2); o.setframerate(RATE)
+            o.writeframes((np.clip(mixed, -1, 1) * 32767).astype("<i2").tobytes())
+        gain = 0.0
+        if board.get("recording"):                  # one steady gain, so loud and soft stay as spoken
+            said = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(w), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+            gain = -14 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", said)[-1])
+        run(["-i", silent, "-i", w, "-map", "0:v", "-map", "1:a", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false:attack=4:release=90",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{n / FPS:.3f}", "-movflags", "+faststart", out])
+
+
 # ---------- the reel ----------
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("storyboard")
     ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--sound", action="store_true", help="keep the pictures of the finished reel and only make the sound again")
     ap.add_argument("--stills", help="only save the frames at these seconds, e.g. 0.5,2.1")
     args = ap.parse_args()
     board = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
@@ -294,6 +333,17 @@ def main():
         for s in l["shots"]:
             d = span * s.get("share", 1.0)
             shots.append(dict(s, t0=t, t1=t + d)); t += d
+
+    events = {}
+    for s in shots:
+        if s.get("clock"):
+            events["tick"] = s["t0"] + 0.45
+        if s.get("types"):
+            events["sent"] = s["t0"] + (s["t1"] - s["t0"]) * 0.66
+    if args.sound:
+        out = ROOT / board["output"]; old = out.with_suffix(".old.mp4"); out.rename(old)
+        sound(board, lines, speed, total, events, old, out, int(round(total * FPS))); old.unlink()
+        return
 
     # text
     items, captions, bigs = {}, [], []
@@ -342,7 +392,6 @@ def main():
     lay(end, art["cover"])
     rng = np.random.default_rng(7)
     grains = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.9)[..., None] * 5.0 for _ in range(6)]
-    events = {}
 
     def shot_frame(i, t):
         s = shots[i]
@@ -416,30 +465,7 @@ def main():
     enc.stdin.close(); enc.wait()
 
     # sound
-    mix = np.zeros(int(total * RATE) + RATE, np.float32)
-    if board.get("recording"):
-        clean = f"highpass=f=70,afftdn=nr=8:nf=-45" + (f",atempo={speed:.4f}" if speed > 1 else "") + (("," + board["echo"]) if board.get("echo") else "")
-        for (t, d), (a, b) in zip(lines, board["parts"]):
-            x = pcm(ROOT / board["recording"], f"atrim={max(0, a - .06)}:{b + .10},asetpts=N/SR/TB,{clean}")
-            m = int(RATE * .02); x[:m] *= np.linspace(0, 1, m); x[-m * 2:] *= np.linspace(1, 0, m * 2)
-            x *= 0.09 / max(1e-4, np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()))
-            p = max(0, int((t - .06 / speed) * RATE)); mix[p:p + len(x)] += x
-    for name, snd, g in (("tick", tick(), 0.10), ("sent", sent_sound(), 0.045)):
-        if name in events:
-            p = int(events[name] * RATE); mix[p:p + len(snd)] += snd * g
-    with tempfile.TemporaryDirectory() as d:
-        w = Path(d) / "v.wav"
-        with wave.open(str(w), "wb") as o:
-            o.setnchannels(1); o.setsampwidth(2); o.setframerate(RATE)
-            o.writeframes((np.clip(mix[:int(total * RATE)], -1, 1) * 32767).astype("<i2").tobytes())
-        cmd = ["-i", silent, "-i", w]
-        level = "loudnorm=I=-14:TP=-1.5:LRA=9," if board.get("recording") else ""
-        graph = f"[1:a]{level}aresample={RATE}[a]"
-        if board.get("music") and (ROOT / board["music"]).exists():
-            cmd += ["-stream_loop", "-1", "-i", ROOT / board["music"]]
-            graph = f"[1:a]{level}aresample={RATE}[v];[2:a]loudnorm=I=-30,afade=t=out:st={total - 1.2}:d=1.2[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
-        run([*cmd, "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2",
-             "-t", f"{n / FPS:.3f}", "-movflags", "+faststart", out])
+    sound(board, lines, speed, total, events, silent, out, n)
     silent.unlink()
     print(f"{board['output']}: {n / FPS:.1f}s, voice {voice_end:.1f}s at {speed:.2f}x")
     if args.sheet:
